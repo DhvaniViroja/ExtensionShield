@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExtensionShield</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            background:#0d1117;
+
+            color:#e6edf3;
+
+            font-family:Arial, sans-serif;
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:20px;
+        }
+
+        .container{
+
+            width:100%;
+
+            max-width:700px;
+
+            background:#161b22;
+
+            padding:40px;
+
+            border-radius:15px;
+
+            border:1px solid #30363d;
+
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+
+            color:#58a6ff;
+
+            text-align:center;
+
+            margin-bottom:10px;
+
+            font-size:40px;
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#8b949e;
+
+            margin-bottom:40px;
+        }
+
+        .card{
+
+            background:#0d1117;
+
+            border:1px solid #30363d;
+
+            border-radius:12px;
+
+            padding:25px;
+
+            margin-bottom:30px;
+        }
+
+        .card h2{
+
+            margin-bottom:20px;
+
+            color:#58a6ff;
+        }
+
+        input[type="text"]{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:8px;
+
+            background:#21262d;
+
+            color:white;
+
+            font-size:15px;
+
+            outline:none;
+        }
+
+        input[type="file"]{
+
+            width:100%;
+
+            padding:14px;
+
+            background:#21262d;
+
+            border-radius:8px;
+
+            color:white;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:14px;
+
+            margin-top:20px;
+
+            border:none;
+
+            border-radius:8px;
+
+            background:#238636;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#2ea043;
+        }
+
+        .divider{
+
+            text-align:center;
+
+            margin:30px 0;
+
+            color:#8b949e;
+        }
+
+        .tip{
+
+            margin-top:15px;
+
+            color:#8b949e;
+
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🛡️ ExtensionShield</h1>
+
+        <p class="subtitle">
+
+            Browser Extension Security Auditor
+        </p>
+
+        <!-- URL SCAN -->
+
+        <div class="card">
+
+            <h2>🔗 Scan Chrome Web Store URL</h2>
+
+            <form action="/scan-url" method="POST">
+
+                <input
+                    type="text"
+                    name="extension_url"
+                    placeholder="Paste Chrome Extension URL here..."
+                    required
+                >
+
+                <button type="submit">
+
+                    🔍 Scan Extension
+
+                </button>
+
+            </form>
+
+            <p class="tip">
+
+                Example:
+                https://chromewebstore.google.com/detail/...
+
+            </p>
+
+        </div>
+
+        <div class="divider">
+
+            ───── OR ─────
+
+        </div>
+
+        <!-- ZIP UPLOAD -->
+
+        <div class="card">
+
+            <h2>📦 Upload Extension ZIP</h2>
+
+            <form
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="extension"
+                    required
+                >
+
+                <button type="submit">
+
+                    ⬆ Upload & Scan
+
+                </button>
+
+            </form>
+
+            <p class="tip">
+
+                Upload Chrome extension ZIP file manually.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ExtensionShield Result</title>
+</head>
+
+<body style="background:#0d1117;color:white;font-family:Arial;padding:30px;">
+
+<h1>🛡️ ExtensionShield Report</h1>
+
+<h2>{{ name }}</h2>
+
+<hr>
+
+<h2>Risk Level</h2>
+
+<h3>{{ risk_level }}</h3>
+
+<h2>Risk Score</h2>
+
+<h3>{{ risk_score }}/100</h3>
+
+<hr>
+
+<h2>⚠️ Risky Permissions</h2>
+
+<ul>
+
+{% for permission in risky %}
+
+<li>{{ permission }}</li>
+
+{% endfor %}
+
+</ul>
+
+<hr>
+
+<h2>🧠 Threat Explanations</h2>
+
+{% for permission, desc in descriptions.items() %}
+
+<div style="margin-bottom:20px;">
+
+<b>{{ permission }}</b>
+
+<p>{{ desc }}</p>
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<h2>📋 All Permissions</h2>
+
+<ul>
+
+{% for permission in permissions %}
+
+<li>{{ permission }}</li>
+
+{% endfor %}
+
+</ul>
+
+<hr>
+
+<h2>🔍 Suspicious JS Findings</h2>
+
+{% if js_findings %}
+
+    {% for item in js_findings %}
+
+        <div style="margin-bottom:20px;">
+
+            <b>{{ item.file }}</b>
+
+            <p>{{ item.keywords }}</p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>No suspicious JavaScript found.</p>
+
+{% endif %}
+
+<hr>
+
+<a href="/download-report">
+
+<button>
+
+Download PDF Report
+
+</button>
+
+</a>
+
+</body>
+</html>
